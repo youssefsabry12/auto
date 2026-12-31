@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0F14">
+<title>إعداد أتمتة</title>
+<style>
+:root{--bg:#0B0F14;--surface:#131A21;--surface2:#1A222B;--line:#243040;--text:#E9EFF6;--muted:#93A2B4;
+ --accent:#4F9CF9;--ok:#35C08B;--warn:#E2A33C;--err:#E06055;--r:16px;
+ --font:ui-sans-serif,-apple-system,"SF Arabic","Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif}
+html[data-theme="light"]{--bg:#F4F6F9;--surface:#FFF;--surface2:#F0F3F7;--line:#E1E7EF;--text:#0F172A;--muted:#5C6B7F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;
+ padding:0 0 40px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+a{color:var(--accent);text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);
+ backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.back{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;
+ background:var(--surface);color:var(--text)}
+h1{font-size:16px;margin:0;font-weight:700}
+h2{font-size:14px;margin:0}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.hero{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.hero b{font-size:15px}
+.hero p{margin-top:6px;font-size:13px;color:var(--muted)}
+.step{margin-top:14px}
+.n{display:inline-grid;width:23px;height:23px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);
+ place-items:center;font-size:12px;font-weight:700;margin-inline-end:8px;vertical-align:-4px;color:var(--muted)}
+.step .body{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:13px;min-width:0}
+.step h2{margin-bottom:6px;display:flex;align-items:center}
+.step p{font-size:13px;color:var(--muted)}
+.step p+p{margin-top:7px}
+.step b{color:var(--text)}
+.kbd{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:7px;
+ padding:1px 7px;font-size:12.5px;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
+.copy{display:flex;width:fit-content;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface2);
+ color:var(--text);border-radius:9px;padding:5px 10px;font-size:12px;font-family:inherit;margin-top:8px;cursor:pointer}
+.copy:active{transform:scale(.97)}
+.note{border-inline-start:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--surface));
+ border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12.5px}
+.note.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.note b{display:block;margin-bottom:2px}
+code{direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.toast{position:fixed;inset-inline:0;bottom:26px;display:flex;justify-content:center;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+.toast .in{background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="index.html" aria-label="رجوع">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+  <h1>إعداد أتمتة من الموبايل</h1>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <b>كل حاجة من الموبايل، في حدود ١٠ دقايق</b>
+    <p>هتعمل ريبو على جيت هاب، ترفع الملفات، تشغّل المحرك، وتظبط بوت تيليجرام. من غير أي دفع ومن غير سيرفر.</p>
+    <p class="tiny muted" style="margin-top:10px">الخطوات اللي فيها كلمة <span class="kbd">Copy</span> بتنسخ لك النص جاهز عشان تلصقه.</p>
+  </div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">١</span>اعمل ريبو جديد</h2>
+    <p>افتح <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> وسمّيه <b>auto</b>، واختار <b>Public</b>، وبعدين <b>Create repository</b>.</p>
+    <p class="tiny muted">ليه Public؟ عشان الـ Actions تبقى مجانية من غير حد أقصى، والصفحة تشتغل على الخطة المجانية. الأسرار مش بتظهر في الكود العام.</p>
+    <button class="copy" data-copy="auto">Copy: auto</button>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٢</span>ارفع الملفات</h2>
+    <p>من صفحة الريبو: <b>Add file</b> ← <b>Upload files</b> ← اختار الملفات دي كلها مع بعض:</p>
+    <p><code>index.html · setup.html · engine.py · sources_tradingview.py · config.json · engine.yml · README.md</code></p>
+    <p>وبعدين <b>Commit changes</b>.</p>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٣</span>انقل ملف التشغيل لمكانه</h2>
+    <p>جيت هاب بيشغّل الـ workflow من مسار معين بس. من الريبو: <b>Add file</b> ← <b>Create new file</b>.</p>
+    <p>في خانة الاسم اكتب المسار ده بالحرف (الشُرَط بتعمل مجلدات لوحدها):</p>
+    <button class="copy" data-copy=".github/workflows/engine.yml">Copy: .github/workflows/engine.yml</button>
+    <p style="margin-top:10px">بعدها افتح ملف <span class="kbd">engine.yml</span> اللي في الريبو ← زرار <b>Raw</b> ← حدد الكل وانسخ ← ارجع للصفحة الجديدة والصق المحتوى ← <b>Commit changes</b>.</p>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٤</span>شغّل المحرك مرة بإيدك</h2>
+    <p>افتح تاب <b>Actions</b> ← من الشمال اختار <b>engine</b> ← <b>Run workflow</b> ← <b>Run workflow</b>.</p>
+    <p>استنى دقيقة، وافتح الـ run: لازم تلاقي <b>تشغيل المحرك</b> و<b>حفظ الحالة</b> عليهم علامة صح خضراء.</p>
+    <div class="note"><b>لو ظهرت رسالة حمراء</b>افتح الـ run وشوف السطر اللي فيه الخطأ. أشهر سبب: ملف <span class="kbd">engine.py</span> مش مرفوع باسمه الصح.</div>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٥</span>فعّل الصفحة</h2>
+    <p><b>Settings</b> ← <b>Pages</b> ← تحت <b>Build and deployment</b>:<br>
+      Source: <b>Deploy from a branch</b><br>
+      Branch: <b>main</b> و <b>/ (root)</b> ← <b>Save</b></p>
+    <p>بعد دقيقة الصفحة تبقى على:</p>
+    <button class="copy" data-copy="https://youssefsabry12.github.io/auto/">Copy: لينك الصفحة</button>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٦</span>اعمل بوت تيليجرام</h2>
+    <p>افتح تيليجرام وابحث عن <b>@BotFather</b> (العلامة الزرقاء) ← ابعت <span class="kbd">/newbot</span> ← اختار اسم ← هيبعتلك <b>توكن</b> شكله:</p>
+    <p><code>1234567890:AAH...</code></p>
+    <p class="tiny muted">التوكن ده مفتاح البوت. متحطهوش في أي ملف ولا تبعتو لحد.</p>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٧</span>هات رقم المحادثة</h2>
+    <p>ابعت أي رسالة للبوت الجديد من حسابك. بعدها افتح الرابط ده في المتصفح (بدّل <span class="kbd">TOKEN</span> بالتوكن بتاعك):</p>
+    <button class="copy" data-copy="https://api.telegram.org/botTOKEN/getUpdates">Copy: لينك getUpdates</button>
+    <p style="margin-top:10px">هتلاقي في الرد <span class="kbd">"chat":{"id":123456789</span> ، الرقم ده هو اللي محتاجه.</p>
+    <div class="note"><b>لو الرد فاضي</b>ابعت رسالة تانية للبوت وحدّث الصفحة. البوت مش بيقرا إلا لما تكلمه انت الأول.</div>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٨</span>حط السرّين في جيت هاب</h2>
+    <p><b>Settings</b> ← <b>Secrets and variables</b> ← <b>Actions</b> ← <b>New repository secret</b>. اعمل اتنين:</p>
+    <p><span class="kbd">TELEGRAM_TOKEN</span> = التوكن<br>
+       <span class="kbd">TELEGRAM_CHAT_ID</span> = رقم المحادثة</p>
+    <div class="note ok"><b>من غير الخطوة دي؟</b>المحرك هيشتغل ويسجل كل حاجة، بس مفيش رسايل هتوصلك. الواجهة هتقولك كده بوضوح.</div>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">٩</span>اختبر</h2>
+    <p><b>Actions</b> ← <b>engine</b> ← <b>Run workflow</b>. بعد دقيقة افتح تيليجرام: المفروض توصلك رسالة «ملخص» لو فيه أتمتة مستحقة، أو هتلاقي الحالة اتحدثت في الصفحة.</p>
+    <p class="tiny muted">الجدول بيمشي كل ربع ساعة بتوقيت UTC، والمحرك نفسه بيحسب توقيت القاهرة، فمواعيدك ثابتة في الشتا والصيف.</p>
+  </div></div>
+
+  <div class="step"><div class="body">
+    <h2><span class="n">١٠</span>ثبّتها على الشاشة الرئيسية</h2>
+    <p>من كروم: افتح لينك الصفحة ← قائمة <b>⋮</b> ← <b>Add to Home screen</b>. هتفتح زي التطبيق من غير شريط متصفح.</p>
+  </div></div>
+
+  <div class="note" style="margin-top:18px">
+    <b>حاجات لازم تعرفها</b>
+    GitHub بيشغّل الـ schedule بتأخير، عادة من ٥ لـ ١٥ دقيقة. مناسب للملخصات والتنبيهات، مش مناسب لحاجة بتوقيت ثانية.
+    والأتمتة مش بتسجّل دخول في مواقع ولا بتعدّي كابتشا، ولو موقع بلوك المحرك هتلاقي كارت أحمر بيقول «مقدرتش أقرا المصدر».
+  </div>
+
+  <p class="tiny muted" style="text-align:center;margin:22px 0 0">
+    <a href="index.html">← رجوع للتطبيق</a>
+  </p>
+</main>
+
+<div class="toast" id="toast"><div class="in" id="tm"></div></div>
+<script>
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  const v = b.dataset.copy;
+  try { await navigator.clipboard.writeText(v); } catch { const t = document.createElement("textarea"); t.value = v; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const el = document.getElementById("toast"), m = document.getElementById("tm");
+  m.textContent = "اتنسخ"; el.classList.add("show");
+  clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 1600);
+});
+document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+</script>
+</body>
+</html>
