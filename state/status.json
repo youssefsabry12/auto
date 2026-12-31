@@ -1,0 +1,64 @@
+{
+ "engine": {
+  "last_run": "2026-12-31T23:08:24+00:00",
+  "last_run_label": "الجمعة 1 يناير · 01:08",
+  "ok": true,
+  "telegram": false,
+  "version": 1,
+  "duration_ms": 5982
+ },
+ "automations": {
+  "daily-digest": {
+   "id": "daily-digest",
+   "name": "ملخص البورصة اليومي",
+   "on": true,
+   "kind": "schedule",
+   "last_check": "2026-12-31T23:08:24+00:00",
+   "last_ok": null,
+   "last_fire": null,
+   "state": "idle",
+   "message": "مستنية ميعادها",
+   "value": "",
+   "delivery": "",
+   "next_run": "2027-01-03T16:00:00+02:00",
+   "next_run_label": "الأحد 3 يناير · 16:00",
+   "error": "",
+   "max_gap_hours": 30
+  },
+  "price-alert": {
+   "id": "price-alert",
+   "name": "تنبيه لما سهم يتحرك",
+   "on": true,
+   "kind": "threshold",
+   "last_check": "2026-12-31T23:08:24+00:00",
+   "last_ok": null,
+   "last_fire": null,
+   "state": "idle",
+   "message": "مستنية ميعادها",
+   "value": "",
+   "delivery": "",
+   "next_run": "2027-01-03T10:00:00+02:00",
+   "next_run_label": "الأحد 3 يناير · 10:00",
+   "error": "",
+   "max_gap_hours": 6
+  },
+  "page-watch": {
+   "id": "page-watch",
+   "name": "راقب صفحة الرقابة المالية",
+   "on": true,
+   "kind": "page_changed",
+   "last_check": "2026-12-31T23:08:24+00:00",
+   "last_ok": "2026-12-31T23:08:30+00:00",
+   "last_fire": null,
+   "state": "ok",
+   "message": "أول قراءة، حفظنا الصفحة",
+   "value": "",
+   "delivery": "",
+   "next_run": "2027-01-01T02:08:24+02:00",
+   "next_run_label": "الجمعة 1 يناير · 02:08",
+   "error": "",
+   "data_ts": "2026-12-31T23:08:30+00:00",
+   "max_gap_hours": 4
+  }
+ }
+}
